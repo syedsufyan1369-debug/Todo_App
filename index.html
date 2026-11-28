@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <header class="top-bar">
+      <div class="brand">
+        <h1>TaskFlow</h1>
+        <p>Manage multiple todo lists</p>
+      </div>
+      <button id="newListBtn" class="btn btn-primary">+ New List</button>
+    </header>
+
+    <div id="newListBar" class="inline-bar hidden">
+      <input type="text" id="newListInput" placeholder="List name (e.g. Groceries, Exam Prep)..." maxlength="35" />
+      <button id="createListBtn" class="btn btn-dark">Create</button>
+      <button id="cancelNewListBtn" class="btn btn-ghost">Cancel</button>
+    </div>
+
+    <div class="tabs-section">
+      <div id="listsContainer" class="tabs-row"></div>
+    </div>
+
+    <main class="card">
+      <div class="card-header">
+        <div class="title-area">
+          <div id="titleView" class="title-view">
+            <h2 id="activeListTitle">My Tasks</h2>
+            <button id="renameListBtn" class="icon-btn" title="Rename list">&#9998;</button>
+          </div>
+          <div id="titleEdit" class="title-edit hidden">
+            <input type="text" id="renameListInput" maxlength="35" />
+            <button id="saveRenameBtn" class="btn btn-dark btn-sm">Save</button>
+            <button id="cancelRenameBtn" class="btn btn-ghost btn-sm">Cancel</button>
+          </div>
+        </div>
+
+        <div class="list-meta">
+          <span id="taskCounter" class="counter-pill">0 / 0 done</span>
+          <button id="deleteListBtn" class="btn btn-danger-outline btn-sm hidden">Delete List</button>
+        </div>
+      </div>
+
+      <div id="deleteListConfirm" class="confirm-banner hidden">
+        <span>Delete this entire list and its tasks?</span>
+        <div class="confirm-actions">
+          <button id="confirmDeleteListBtn" class="btn btn-danger btn-sm">Yes, Delete</button>
+          <button id="cancelDeleteListBtn" class="btn btn-ghost btn-sm">Cancel</button>
+        </div>
+      </div>
+
+      <form id="taskForm" class="task-form">
+        <input type="text" id="taskInput" placeholder="Add a new task..." autocomplete="off" />
+        <button type="submit" class="btn btn-primary">Add</button>
+      </form>
+      <p id="errorMsg" class="error-text hidden">Please enter a task first.</p>
+
+      <div class="filter-bar">
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="active">Active</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+        <button id="resetListBtn" class="link-danger">Reset List</button>
+      </div>
+
+      <div id="resetConfirm" class="confirm-banner hidden">
+        <span>Clear all tasks from this list?</span>
+        <div class="confirm-actions">
+          <button id="confirmResetBtn" class="btn btn-danger btn-sm">Clear All</button>
+          <button id="cancelResetBtn" class="btn btn-ghost btn-sm">Cancel</button>
+        </div>
+      </div>
+
+      <ul id="taskList" class="task-list"></ul>
+
+      <div id="emptyState" class="empty-state hidden">
+        <p id="emptyText">No tasks yet. Add one above.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
